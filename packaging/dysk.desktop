@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Dysk
+GenericName=Disk Usage Analyzer
+Comment=See what fills your disk and fly through it
+Exec=dysk
+Icon=dysk
+Terminal=false
+StartupWMClass=dysk
+Categories=System;Filesystem;
+Keywords=disk;storage;space;usage;folder;

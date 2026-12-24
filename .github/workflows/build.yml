@@ -1,0 +1,74 @@
+# Tests and packages every push. A tag such as v0.1.0 also publishes the packages as a release.
+name: Build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  debian:
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    container: debian:13
+    steps:
+      - run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends build-essential ca-certificates curl git \
+            pkg-config libfontconfig-dev libfreetype-dev libwayland-dev libxcb1-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev
+          curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal -c clippy -c rustfmt
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - uses: actions/checkout@v7
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - run: cargo install cargo-deb --locked
+      - run: cargo deb --locked
+      # Proves that the package installs with only what it depends on.
+      - run: apt-get install --yes ./target/debian/*.deb
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.runner }}
+          path: target/debian/*.deb
+          if-no-files-found: error
+
+  macos:
+    strategy:
+      matrix:
+        runner: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - run: packaging/macos.sh
+      - run: ditto -c -k --keepParent target/Dysk.app "Dysk-macos-$(uname -m).zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.runner }}
+          path: "*.zip"
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [debian, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: packages
+          merge-multiple: true
+      - run: >
+          gh release create "$GITHUB_REF_NAME" packages/* --verify-tag --generate-notes
+          --notes "[How to install](https://github.com/$GITHUB_REPOSITORY#install)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
