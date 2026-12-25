@@ -361,7 +361,7 @@ mod tests {
 
     #[test]
     fn counts_each_byte_once_and_sorts_by_size() {
-        let root = std::env::temp_dir().join(format!("dysk-scan-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("dyskovery-scan-{}", std::process::id()));
         fs::create_dir_all(root.join("big/deep")).unwrap();
         fs::create_dir_all(root.join("crumbs")).unwrap();
         fs::write(root.join("big/deep/blob"), vec![1u8; 3 << 20]).unwrap();
@@ -389,7 +389,7 @@ mod tests {
     #[cfg(target_os = "macos")]
     #[test]
     fn clones_share_their_bytes() {
-        let root = std::env::temp_dir().join(format!("dysk-clones-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("dyskovery-clones-{}", std::process::id()));
         fs::create_dir_all(&root).unwrap();
         fs::write(root.join("original"), vec![1u8; 1 << 20]).unwrap();
         // On APFS `fs::copy` clones.
@@ -401,7 +401,7 @@ mod tests {
 
     #[test]
     fn small_folders_open_on_demand() {
-        let root = std::env::temp_dir().join(format!("dysk-graft-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("dyskovery-graft-{}", std::process::id()));
         fs::create_dir_all(root.join("outer/inner")).unwrap();
         fs::write(root.join("outer/inner/note"), vec![1u8; 200 << 10]).unwrap();
         let mut tree = scan(&root, &Progress::default()).unwrap();

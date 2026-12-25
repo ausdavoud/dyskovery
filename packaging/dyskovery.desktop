@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=Dysk
+Name=Dyskovery
 GenericName=Disk Usage Analyzer
 Comment=See what fills your disk and fly through it
-Exec=dysk
-Icon=dysk
+Exec=dyskovery
+Icon=dyskovery
 Terminal=false
-StartupWMClass=dysk
+StartupWMClass=dyskovery
 Categories=System;Filesystem;
 Keywords=disk;storage;space;usage;folder;

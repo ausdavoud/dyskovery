@@ -1,10 +1,10 @@
-<p align="center"><img src="assets/dysk.svg" width="112" alt="The Dysk icon"></p>
+<p align="center"><img src="assets/dyskovery.svg" width="112" alt="The Dyskovery icon"></p>
 
-# Dysk
+# Dyskovery
 
 See what fills your disk, and fly through it.
 
-Dysk is a native disk usage explorer for macOS and Linux, written in Rust with
+Dyskovery is a native disk usage explorer for macOS and Linux, written in Rust with
 [GPUI](https://gpui.rs). The open folder is a 3D pie: the inner ring holds its largest items, the
 outer ring what is inside them. Click a slice and it opens up into the next pie.
 
@@ -22,20 +22,17 @@ outer ring what is inside them. Click a slice and it opens up into the next pie.
 ## Install
 
 Get the package for your computer from the
-[latest release](https://github.com/ausdavoud/dysk/releases/latest).
+[latest release](https://github.com/ausdavoud/dyskovery/releases/latest).
 
 **Debian 13 or newer**: `amd64` is for Intel and AMD, `arm64` for ARM.
 
 ```sh
-sudo apt install ./dysk_*.deb
+sudo apt install ./dyskovery_*.deb
 ```
 
-**macOS**: `arm64` is for Apple silicon, `x86_64` for Intel. Unzip it and move Dysk to Applications.
-The app is not notarized by Apple, so macOS blocks the first launch; allow it under System
-Settings → Privacy & Security → Open Anyway.
-
-This is not the [`dysk` command](https://github.com/Canop/dysk) that lists filesystems in a
-terminal. The two are unrelated but share a command name, so installing both can hide one.
+**macOS**: `arm64` is for Apple silicon, `x86_64` for Intel. Unzip it and move Dyskovery to
+Applications. The app is not notarized by Apple, so macOS blocks the first launch; allow it under
+System Settings → Privacy & Security → Open Anyway.
 
 ## Use
 
@@ -49,16 +46,16 @@ terminal. The two are unrelated but share a command name, so installing both can
 | `⌘R` / `Ctrl R` | Rescan |
 | `⌘O` / `Ctrl O` | Choose a folder |
 
-`dysk <folder>` scans a folder right away. Dysk only reads; it never deletes anything.
+`dyskovery <folder>` scans a folder right away. Dyskovery only reads; it never deletes anything.
 
-On macOS some folders stay locked until you allow Dysk under System Settings → Privacy &
+On macOS some folders stay locked until you allow Dyskovery under System Settings → Privacy &
 Security → Full Disk Access.
 
 ## Build
 
 Needs Rust 1.100 or newer.
 
-**macOS**: `packaging/macos.sh` builds `target/Dysk.app`. The Command Line Tools are enough.
+**macOS**: `packaging/macos.sh` builds `target/Dyskovery.app`. The Command Line Tools are enough.
 
 **Debian**:
 

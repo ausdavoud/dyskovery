@@ -48,7 +48,7 @@ jobs:
       - run: cargo clippy --all-targets --locked -- -D warnings
       - run: cargo test --locked
       - run: packaging/macos.sh
-      - run: ditto -c -k --keepParent target/Dysk.app "Dysk-macos-$(uname -m).zip"
+      - run: ditto -c -k --keepParent target/Dyskovery.app "Dyskovery-macos-$(uname -m).zip"
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.runner }}

@@ -21,7 +21,7 @@ use crate::{
 };
 
 actions!(
-    dysk,
+    dyskovery,
     [
         Back, Enter, Next, Previous, Rescan, OpenFolder, Reveal, Quit
     ]
@@ -45,7 +45,7 @@ enum State {
     Failed(SharedString),
 }
 
-pub struct Dysk {
+pub struct Dyskovery {
     state: State,
     folder: PathBuf,
     /// Child indices from the scanned folder to the open one.
@@ -62,13 +62,13 @@ pub struct Dysk {
     visit: usize,
 }
 
-impl Focusable for Dysk {
+impl Focusable for Dyskovery {
     fn focus_handle(&self, _: &App) -> FocusHandle {
         self.focus.clone()
     }
 }
 
-impl Dysk {
+impl Dyskovery {
     pub fn new(folder: Option<PathBuf>, window: &mut Window, cx: &mut Context<Self>) -> Self {
         cx.observe_window_appearance(window, |this, window, cx| {
             this.theme = Theme::of(window.appearance());
@@ -996,7 +996,7 @@ impl Dysk {
     }
 }
 
-impl Render for Dysk {
+impl Render for Dyskovery {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let now = Instant::now();
         let dt = (now - self.last_frame).as_secs_f32().min(1.0 / 30.0);
@@ -1029,7 +1029,7 @@ impl Render for Dysk {
             .flex()
             .flex_col()
             .size_full()
-            .key_context("Dysk")
+            .key_context("Dyskovery")
             .track_focus(&self.focus)
             .on_action(cx.listener(|this, _: &Back, _, cx| {
                 // Leaving a finished scan takes the button: one key press too many must not lose it.

@@ -1,6 +1,6 @@
 [package]
-name = "dysk"
-version = "0.1.0"
+name = "dyskovery"
+version = "0.2.0"
 edition = "2024"
 # GPUI 0.3.0 uses standard library features from this release.
 rust-version = "1.100"
@@ -33,9 +33,9 @@ panic = "abort"
 
 # `cargo deb` builds the Debian package from this.
 [package.metadata.deb]
-maintainer = "Dysk developers"
+maintainer = "Dyskovery developers"
 extended-description = """\
-Dysk scans a disk or folder and draws it as a 3D pie. Click a slice to fly into that folder and \
+Dyskovery scans a disk or folder and draws it as a 3D pie. Click a slice to fly into that folder and \
 see what takes the space there."""
 section = "utils"
 priority = "optional"
@@ -43,10 +43,10 @@ priority = "optional"
 depends = "$auto, libvulkan1, mesa-vulkan-drivers, libwayland-client0, libxkbcommon0, libxkbcommon-x11-0"
 recommends = "xdg-desktop-portal"
 assets = [
-    ["target/release/dysk", "usr/bin/", "755"],
-    ["packaging/dysk.desktop", "usr/share/applications/", "644"],
-    ["assets/dysk.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
-    ["README.md", "usr/share/doc/dysk/", "644"],
-    ["assets/fonts/Inter-OFL.txt", "usr/share/doc/dysk/", "644"],
-    ["assets/icons/LICENSE", "usr/share/doc/dysk/Lucide-LICENSE", "644"],
+    ["target/release/dyskovery", "usr/bin/", "755"],
+    ["packaging/dyskovery.desktop", "usr/share/applications/", "644"],
+    ["assets/dyskovery.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["README.md", "usr/share/doc/dyskovery/", "644"],
+    ["assets/fonts/Inter-OFL.txt", "usr/share/doc/dyskovery/", "644"],
+    ["assets/icons/LICENSE", "usr/share/doc/dyskovery/Lucide-LICENSE", "644"],
 ]

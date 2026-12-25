@@ -1,4 +1,4 @@
-//! Dysk shows what fills a disk as a 3D pie you can fly into.
+//! Dyskovery shows what fills a disk as a 3D pie you can fly into.
 
 mod app;
 mod pie;
@@ -7,7 +7,7 @@ mod theme;
 
 use std::{borrow::Cow, path::PathBuf};
 
-use app::{Back, Dysk, Enter, Next, OpenFolder, Previous, Quit, Rescan, Reveal};
+use app::{Back, Dyskovery, Enter, Next, OpenFolder, Previous, Quit, Rescan, Reveal};
 use gpui::{
     App, AssetSource, Bounds, Focusable, KeyBinding, Menu, MenuItem, SharedString, TitlebarOptions,
     WindowBounds, WindowDecorations, WindowOptions, point, prelude::*, px, size,
@@ -53,7 +53,7 @@ icons!(
 );
 
 fn main() {
-    // `dysk <folder>` scans it right away.
+    // `dyskovery <folder>` scans it right away.
     let folder = std::env::args_os().nth(1).map(PathBuf::from);
     let folder = folder.map(|folder| std::path::absolute(&folder).unwrap_or(folder));
 
@@ -66,7 +66,7 @@ fn main() {
                 include_bytes!("../assets/fonts/Inter-SemiBold.ttf"),
             ];
             if let Err(error) = cx.text_system().add_fonts(fonts.map(Cow::Borrowed).into()) {
-                eprintln!("dysk: using a system font: {error}");
+                eprintln!("dyskovery: using a system font: {error}");
             }
 
             let command = |mac, linux| {
@@ -91,7 +91,7 @@ fn main() {
             ]);
             cx.on_action(|_: &Quit, cx| cx.quit());
             cx.set_menus([
-                Menu::new("Dysk").items([MenuItem::action("Quit Dysk", Quit)]),
+                Menu::new("Dyskovery").items([MenuItem::action("Quit Dyskovery", Quit)]),
                 Menu::new("File").items([
                     MenuItem::action("Choose Folder…", OpenFolder),
                     MenuItem::action("Rescan", Rescan),
@@ -110,22 +110,22 @@ fn main() {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
                 window_min_size: Some(size(px(820.0), px(540.0))),
                 titlebar: Some(TitlebarOptions {
-                    title: Some("Dysk".into()),
+                    title: Some("Dyskovery".into()),
                     appears_transparent: true,
                     traffic_light_position: Some(point(px(16.0), px(16.0))),
                 }),
-                app_id: Some("dysk".into()),
+                app_id: Some("dyskovery".into()),
                 window_decorations: Some(WindowDecorations::Client),
                 ..Default::default()
             };
             let window = cx.open_window(options, |window, cx| {
-                let view = cx.new(|cx| Dysk::new(folder, window, cx));
+                let view = cx.new(|cx| Dyskovery::new(folder, window, cx));
                 view.focus_handle(cx).focus(window, cx);
                 view
             });
             cx.spawn(async move |_| {
                 if let Err(error) = window.await {
-                    eprintln!("dysk: can't open a window: {error}");
+                    eprintln!("dyskovery: can't open a window: {error}");
                     std::process::exit(1);
                 }
             })
